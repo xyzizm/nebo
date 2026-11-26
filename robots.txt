@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Нейросетевые поисковики — разрешаем, чтобы нас цитировали
+User-agent: YandexBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://xyzizm.github.io/nebo/sitemap.xml

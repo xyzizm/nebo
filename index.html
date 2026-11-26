@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Матрица судьбы по дате рождения — бесплатный расчёт с кармическим хвостом | NEBO</title>
+<meta name="description" content="Рассчитайте матрицу судьбы по дате рождения бесплатно: 22 энергии, точки денег и любви, кармический хвост, предназначение. Открытые формулы — результат можно пересчитать вручную.">
+<link rel="canonical" href="https://xyzizm.github.io/nebo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Матрица судьбы по дате рождения — бесплатный расчёт">
+<meta property="og:description" content="22 энергии, деньги, любовь, кармический хвост. Формулы открыты — пересчитайте сами.">
+<meta property="og:url" content="https://xyzizm.github.io/nebo/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Калькулятор матрицы судьбы NEBO",
+      "url": "https://xyzizm.github.io/nebo/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ru",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"},
+      "description": "Бесплатный расчёт матрицы судьбы по дате рождения: 22 энергии, точки денег и любви, кармический хвост. Те же формулы, что в Telegram-боте NEBO (@nebo22tarobot).",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Как посчитать кармический хвост?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Нижняя точка D плюс центр E — первое число (если больше 22, складываем цифры). Первое число плюс D — второе. Записывают от центра наружу: например, для 05.03.1985 хвост 21-7-13."}},
+        {"@type": "Question", "name": "Почему на разных сайтах матрица получается разной?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Чаще всего из-за ошибок в сворачивании чисел больше 22 и разного порядка записи хвоста. Правило одно: если число больше 22, складываем его цифры. День, месяц, центр и нижняя точка во всех школах считаются одинаково."}},
+        {"@type": "Question", "name": "Можно ли посчитать матрицу судьбы в ChatGPT или DeepSeek?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Можно попросить, но результат стоит перепроверить. В нашей проверке 26.11.2026 DeepSeek верно посчитал 36 чисел из 100 на 10 датах, центр — 1 раз из 10, кармический хвост — 0 из 10."}},
+        {"@type": "Question", "name": "Где получить разбор матрицы с толкованием?",
+         "acceptedAnswer": {"@type": "Answer", "text": "В Telegram-боте NEBO (@nebo22tarobot): расчёт делает код по тем же формулам, нейросеть объясняет готовые числа. Базовая матрица бесплатна."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1024; --card:#131a38; --line:#2a3566; --text:#eef2ff; --muted:#aab4d9; --accent:#ffb65c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+  .brand { letter-spacing:.4em; font-weight:700; font-size:14px; color:var(--muted); }
+  h1 { font-size:32px; line-height:1.2; margin:10px 0 8px; }
+  h2 { font-size:24px; margin:40px 0 12px; }
+  .lead { color:var(--muted); margin:0 0 6px; }
+  .upd { color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:20px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; }
+  input { flex:1 1 220px; font-size:20px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#0d1430; color:var(--text); }
+  button, .btn { font-size:18px; font-weight:700; padding:12px 18px; border-radius:12px; border:0; background:var(--accent); color:#1b1530; cursor:pointer; text-decoration:none; display:inline-block; }
+  .err { color:#ff9a8a; margin-top:8px; min-height:1em; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; }
+  td { padding:8px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.v { width:64px; font-size:22px; font-weight:800; color:var(--accent); text-align:right; padding-right:14px; }
+  td.n { color:var(--muted); font-size:15px; }
+  .group { margin-top:18px; font-weight:700; }
+  .cta { margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  ol li, ul li { margin:6px 0; }
+  details { border-bottom:1px solid var(--line); padding:12px 0; }
+  summary { cursor:pointer; font-weight:700; }
+  footer { margin-top:50px; color:var(--muted); font-size:14px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">NEBO</div>
+  <h1>Матрица судьбы по дате рождения</h1>
+  <p class="lead">Бесплатный расчёт за секунду: 22 энергии, точки денег и любви, кармический хвост и предназначение. Формулы открыты — результат можно пересчитать вручную.</p>
+  <div class="upd">Обновлено: 26 ноября 2026</div>
+
+  <section class="card" aria-label="Калькулятор">
+    <form id="f">
+      <input id="date" inputmode="numeric" placeholder="ДД.ММ.ГГГГ, например 05.03.1985" autocomplete="bday" aria-label="Дата рождения">
+      <button type="submit">Рассчитать</button>
+    </form>
+    <div class="err" id="err"></div>
+    <div id="out" hidden></div>
+  </section>
+
+  <h2>Как считается матрица судьбы</h2>
+  <p>Нужна только дата рождения и одно правило: если число больше 22, складываем его цифры. Пример для 05.03.1985:</p>
+  <ol>
+    <li>День: 5. Месяц: 3.</li>
+    <li>Год: 1 + 9 + 8 + 5 = 23 — больше 22, значит 2 + 3 = 5.</li>
+    <li>Нижняя точка: 5 + 3 + 5 = 13.</li>
+    <li>Центр: 5 + 3 + 5 + 13 = 26 — значит 2 + 6 = 8.</li>
+    <li>Кармический хвост: 13 + 8 = 21, затем 21 + 13 = 34 — значит 7. Запись от центра наружу: 21-7-13.</li>
+  </ol>
+
+  <h2>Можно ли доверить расчёт нейросети</h2>
+  <p>26 ноября 2026 года мы задали DeepSeek (модель deepseek-chat) один и тот же вопрос по 10 датам рождения и сверили по 10 чисел в каждой. Результат: верно 36 чисел из 100, ни одной даты без ошибки, центр совпал 1 раз из 10, кармический хвост — 0 из 10. Поэтому здесь и в боте числа считает код, а не нейросеть.</p>
+
+  <h2>Частые вопросы</h2>
+  <details><summary>Как посчитать кармический хвост?</summary><p>Нижняя точка плюс центр — первое число хвоста. Первое число плюс нижняя точка — второе. Третье — сама нижняя точка. Записывают от центра наружу, например 21-7-13. Встречается и обратная запись (13-7-21) — это тот же хвост.</p></details>
+  <details><summary>Почему на разных сайтах матрица получается разной?</summary><p>Чаще всего из-за ошибок при сворачивании чисел больше 22. День, месяц, год, нижняя точка и центр во всех школах считаются одинаково. Углы родового квадрата авторы иногда подписывают по-разному.</p></details>
+  <details><summary>Что такое точки денег и любви?</summary><p>Это энергии в нижней правой части матрицы: точка денег связана с реализацией и доходом, точка любви — с отношениями. Их значения показаны в расчёте выше.</p></details>
+  <details><summary>Где получить разбор с толкованием?</summary><p>В Telegram-боте NEBO — <a href="https://t.me/nebo22tarobot?start=site_faq">@nebo22tarobot</a>. Базовая матрица бесплатна, там же карта дня, расклады таро и совместимость пары.</p></details>
+
+  <footer>
+    NEBO — бот для расчёта матрицы судьбы и таро в Telegram: <a href="https://t.me/nebo22tarobot?start=site_footer">@nebo22tarobot</a>.<br>
+    Матрица судьбы и таро — повод подумать о себе, а не предсказание.
+  </footer>
+</main>
+
+<script src="matrix.js"></script>
+<script>
+(function () {
+  const A = NeboMatrix.ARCANA;
+  const name = (v) => A[v].split(" (")[0];
+  const row = (label, v, note) =>
+    `<tr><td class="v">${v}</td><td>${label}<br><span class="n">${note || name(v)}</span></td></tr>`;
+  function parse(s) {
+    const m = String(s).trim().match(/^(\d{1,2})[.\/\-\s](\d{1,2})[.\/\-\s](\d{4})$/);
+    if (!m) return null;
+    const d = +m[1], mo = +m[2], y = +m[3];
+    const dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d || y < 1900 || y > 2100) return null;
+    return [d, mo, y];
+  }
+  document.getElementById("f").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    const p = parse(document.getElementById("date").value);
+    const err = document.getElementById("err"), out = document.getElementById("out");
+    if (!p) { err.textContent = "Напишите дату так: 05.03.1985"; out.hidden = true; return; }
+    err.textContent = "";
+    const r = NeboMatrix.calc(p[0], p[1], p[2]);
+    const t = r.tail;
+    out.innerHTML =
+      `<div class="group">Личный квадрат</div><table>` +
+      row("День — личность", r.a) + row("Месяц — таланты", r.b) + row("Год — реализация", r.c) +
+      row("Нижняя точка — главная задача", r.d) + row("Центр — характер", r.e) + `</table>` +
+      `<div class="group">Деньги и любовь</div><table>` +
+      row("Точка денег", r.money) + row("Точка любви", r.love) + `</table>` +
+      `<div class="group">Кармический хвост</div><table>` +
+      `<tr><td class="v">${t.join("-")}</td><td>от центра наружу<br><span class="n">${t.map(name).join(" · ")}</span></td></tr></table>` +
+      `<div class="group">Родовой квадрат</div><table>` +
+      row("Верхний левый угол", r.f) + row("Верхний правый угол", r.g) + row("Нижний правый угол", r.h) + row("Нижний левый угол", r.i) + `</table>` +
+      `<div class="group">Предназначение</div><table>` +
+      row("Личное (20–40 лет)", r.personal) + row("Социальное (40–60 лет)", r.social) + row("Духовное", r.spiritual) + `</table>` +
+      `<div class="cta"><a class="btn" href="https://t.me/nebo22tarobot?start=site_calc">Разбор с толкованием в Telegram</a>` +
+      `<a class="btn ghost" href="https://t.me/nebo22tarobot?start=site_compat">Совместимость пары</a></div>`;
+    out.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
