@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка честности расклада — NEBO</title>
+<meta name="description" content="Проверьте, что карты в раскладе NEBO не подменили: отпечаток SHA-256 колоды показывается до вопроса, колода и соль — после.">
+<link rel="canonical" href="https://xyzizm.github.io/nebo/verify.html">
+<style>
+body{margin:0;background:#0d1020;color:#e9e6f5;font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;margin:0 0 8px}
+p.lead{color:#b9b4d6;margin:0 0 24px}
+label{display:block;margin:18px 0 6px;color:#b9b4d6;font-size:14px}
+textarea,input{width:100%;box-sizing:border-box;background:#161a33;border:1px solid #2c3160;border-radius:10px;color:#fff;padding:12px;font:14px/1.4 ui-monospace,Menlo,monospace}
+button{margin-top:20px;background:#ffb547;color:#1a1300;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:16px;cursor:pointer}
+.res{margin-top:24px;padding:16px;border-radius:12px;background:#161a33;display:none}
+.ok{border:1px solid #2fbf71}.bad{border:1px solid #e5484d}
+ol{padding-left:22px}
+.small{color:#8f8ab0;font-size:13px;margin-top:28px}
+a{color:#ffb547}
+</style>
+</head>
+<body>
+<main>
+<h1>Проверка честности расклада</h1>
+<p class="lead">До вашего вопроса бот NEBO перемешивает всю колоду и показывает её отпечаток. После расклада по кнопке «🔍 Проверить колоду» он раскрывает колоду и соль. Вставьте их сюда: браузер сам посчитает отпечаток SHA-256. Ничего никуда не отправляется.</p>
+<label for="h">Отпечаток, который бот показал до карт</label>
+<input id="h" placeholder="64 символа, например 3f2a…">
+<label for="d">Колода по порядку</label>
+<textarea id="d" rows="4" placeholder="17,3r,45,…"></textarea>
+<label for="s">Соль</label>
+<input id="s" placeholder="16 символов">
+<button id="go">Проверить</button>
+<div id="res" class="res"></div>
+<p class="small">Как это работает: отпечаток — это SHA-256 от строки «колода|соль». Подобрать другую колоду с тем же отпечатком невозможно, поэтому если отпечатки совпали, порядок карт был зафиксирован до вашего вопроса. Номера карт: 0–21 старшие арканы, 22–35 Жезлы, 36–49 Кубки, 50–63 Мечи, 64–77 Пентакли; «r» — карта перевёрнута.<br><a href="./">← Калькулятор матрицы судьбы</a> · <a href="https://t.me/nebo22tarobot?start=site_verify">Бот NEBO в Telegram</a></p>
+</main>
+<script>
+const DECK = ["Шут", "Маг", "Верховная Жрица", "Императрица", "Император", "Иерофант", "Влюблённые", "Колесница", "Сила", "Отшельник", "Колесо Фортуны", "Справедливость", "Повешенный", "Смерть", "Умеренность", "Дьявол", "Башня", "Звезда", "Луна", "Солнце", "Суд", "Мир", "Туз Жезлов", "Двойка Жезлов", "Тройка Жезлов", "Четвёрка Жезлов", "Пятёрка Жезлов", "Шестёрка Жезлов", "Семёрка Жезлов", "Восьмёрка Жезлов", "Девятка Жезлов", "Десятка Жезлов", "Паж Жезлов", "Рыцарь Жезлов", "Королева Жезлов", "Король Жезлов", "Туз Кубков", "Двойка Кубков", "Тройка Кубков", "Четвёрка Кубков", "Пятёрка Кубков", "Шестёрка Кубков", "Семёрка Кубков", "Восьмёрка Кубков", "Девятка Кубков", "Десятка Кубков", "Паж Кубков", "Рыцарь Кубков", "Королева Кубков", "Король Кубков", "Туз Мечей", "Двойка Мечей", "Тройка Мечей", "Четвёрка Мечей", "Пятёрка Мечей", "Шестёрка Мечей", "Семёрка Мечей", "Восьмёрка Мечей", "Девятка Мечей", "Десятка Мечей", "Паж Мечей", "Рыцарь Мечей", "Королева Мечей", "Король Мечей", "Туз Пентаклей", "Двойка Пентаклей", "Тройка Пентаклей", "Четвёрка Пентаклей", "Пятёрка Пентаклей", "Шестёрка Пентаклей", "Семёрка Пентаклей", "Восьмёрка Пентаклей", "Девятка Пентаклей", "Десятка Пентаклей", "Паж Пентаклей", "Рыцарь Пентаклей", "Королева Пентаклей", "Король Пентаклей"];
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.hash.slice(1));
+if (params.get('h')) $('h').value = params.get('h');
+if (params.get('d')) $('d').value = params.get('d');
+if (params.get('s')) $('s').value = params.get('s');
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function cards(deck,n){return deck.split(',').slice(0,n).map(t=>{t=t.trim();const r=t.endsWith('r');const i=parseInt(t);return (DECK[i]||'?')+(r?' (перевёрнутая)':'');});}
+$('go').onclick = async () => {
+  const deck=$('d').value.replace(/\s+/g,''), salt=$('s').value.trim(), h=$('h').value.trim().toLowerCase();
+  const got = await sha256(deck+'|'+salt);
+  const res=$('res'); res.style.display='block';
+  const ok = h && got === h;
+  res.className = 'res ' + (ok ? 'ok' : 'bad');
+  res.innerHTML = (ok ? '<b>✅ Отпечатки совпали.</b> Колода не менялась после того, как бот показал отпечаток.' :
+    '<b>❌ Отпечатки не совпали.</b> Проверьте, что всё скопировано без лишних символов.') +
+    '<br><br>Посчитанный отпечаток:<br><code>'+got+'</code><br><br>Первые карты колоды:<ol>' +
+    cards(deck,13).map(c=>'<li>'+c+'</li>').join('') + '</ol>';
+};
+if (params.get('h') && params.get('d') && params.get('s')) $('go').click();
+</script>
+</body>
+</html>
