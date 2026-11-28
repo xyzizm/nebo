@@ -105,7 +105,7 @@
   <h2>Значения 22 арканов</h2>
   <p>Ты — маленькая вселенная, а матрица — её карта. Что значит каждый аркан на ней:</p>
   <div class="grid"><a href="arkan-1.html"><b>1</b>Маг</a><a href="arkan-2.html"><b>2</b>Верховная Жрица</a><a href="arkan-3.html"><b>3</b>Императрица</a><a href="arkan-4.html"><b>4</b>Император</a><a href="arkan-5.html"><b>5</b>Иерофант</a><a href="arkan-6.html"><b>6</b>Влюблённые</a><a href="arkan-7.html"><b>7</b>Колесница</a><a href="arkan-8.html"><b>8</b>Справедливость</a><a href="arkan-9.html"><b>9</b>Отшельник</a><a href="arkan-10.html"><b>10</b>Колесо Фортуны</a><a href="arkan-11.html"><b>11</b>Сила</a><a href="arkan-12.html"><b>12</b>Повешенный</a><a href="arkan-13.html"><b>13</b>Смерть</a><a href="arkan-14.html"><b>14</b>Умеренность</a><a href="arkan-15.html"><b>15</b>Дьявол</a><a href="arkan-16.html"><b>16</b>Башня</a><a href="arkan-17.html"><b>17</b>Звезда</a><a href="arkan-18.html"><b>18</b>Луна</a><a href="arkan-19.html"><b>19</b>Солнце</a><a href="arkan-20.html"><b>20</b>Суд</a><a href="arkan-21.html"><b>21</b>Мир</a><a href="arkan-22.html"><b>22</b>Шут</a></div>
-  <p><a href="arkany.html">Все арканы</a> · <a href="sovmestimost.html">Совместимость по дате рождения</a></p>
+  <p><a href="arkany.html">Все арканы</a> · <a href="sovmestimost.html">Совместимость по дате рождения</a> · <a href="karmicheskiy-hvost.html">Кармический хвост: все 26 вариантов</a></p>
 
   <h2>Частые вопросы</h2>
   <details><summary>Как посчитать кармический хвост?</summary><p>Нижняя точка плюс центр — первое число хвоста. Первое число плюс нижняя точка — второе. Третье — сама нижняя точка. Записывают от центра наружу, например 21-7-13. Встречается и обратная запись (13-7-21) — это тот же хвост.</p></details>
@@ -149,7 +149,7 @@
       `<div class="group">Деньги и любовь</div><table>` +
       row("Точка денег", r.money) + row("Точка любви", r.love) + `</table>` +
       `<div class="group">Кармический хвост</div><table>` +
-      `<tr><td class="v">${t.join("-")}</td><td>от центра наружу<br><span class="n">${t.map((v) => `<a href="arkan-${v}.html">${name(v)}</a>`).join(" · ")}</span></td></tr></table>` +
+      `<tr><td class="v"><a href="hvost-${t.join("-")}.html">${t.join("-")}</a></td><td>от центра наружу<br><span class="n">${t.map((v) => `<a href="arkan-${v}.html">${name(v)}</a>`).join(" · ")}</span></td></tr></table>` +
       `<div class="group">Родовой квадрат</div><table>` +
       row("Верхний левый угол", r.f) + row("Верхний правый угол", r.g) + row("Нижний правый угол", r.h) + row("Нижний левый угол", r.i) + `</table>` +
       `<div class="group">Предназначение</div><table>` +
