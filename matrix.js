@@ -31,6 +31,22 @@
       personal, social, spiritual: r(personal + social), sky, earth, male, female,
     };
   }
-  root.NeboMatrix = { calc, ARCANA, reduce22: r };
+  // Арканы по возрасту (линия лет): точки каждые 10 лет A,F,B,G,C,H,D,I, шаг 1,25 года — как age_arcana() в боте.
+  function ageArcana(m) {
+    const marks = [m.a, m.f, m.b, m.g, m.c, m.h, m.d, m.i, m.a], out = {};
+    for (let i = 0; i < 8; i++) {
+      const L = marks[i], R = marks[i + 1], mid = r(L + R), q1 = r(L + mid), q3 = r(mid + R), base = i * 10;
+      [[0, L], [1.25, r(L + q1)], [2.5, q1], [3.75, r(q1 + mid)], [5, mid], [6.25, r(mid + q3)], [7.5, q3], [8.75, r(q3 + R)]]
+        .forEach(([off, v]) => { out[base + off] = v; });
+    }
+    return out;
+  }
+  function arcanaForAge(m, age) {
+    const pts = ageArcana(m), keys = Object.keys(pts).map(Number).sort((x, y) => x - y);
+    const a = age % 80, key = Math.max(...keys.filter((k) => k <= a));
+    const next = keys.find((k) => k > a);
+    return { point: key, arcana: pts[key], next: next === undefined ? 80 : next, nextArcana: pts[next === undefined ? 0 : next] };
+  }
+  root.NeboMatrix = { calc, ARCANA, reduce22: r, ageArcana, arcanaForAge };
   if (typeof module !== "undefined") module.exports = root.NeboMatrix;
 })(typeof window !== "undefined" ? window : globalThis);
