@@ -58,6 +58,13 @@ footer{margin-top:50px;color:var(--muted);font-size:14px}a{color:var(--accent)}
 <script>
 (function () {
   const A = NeboMatrix.ARCANA, R = NeboMatrix.reduce22;
+  const campaign = new URLSearchParams(location.search).get("src");
+  let source = ["youtube", "pinterest", "dzen", "editorial"].includes(campaign) ? campaign : "";
+  if (!source && document.referrer) {
+    const host = new URL(document.referrer).hostname;
+    if (host === "ya.ru" || /(^|\.)yandex\.(ru|com|by|kz|uz|com\.tr)$/.test(host)) source = "yandex";
+    if (/^www\.google\.(com|ru|by|kz|uz|com\.tr)$/.test(host)) source = "google";
+  }
   const nm = (v) => A[v].split(" (")[0];
   const L = {a:"День — как вы встретились", b:"Месяц — что вдохновляет пару", c:"Год — что создаёте вместе", d:"Нижняя точка — урок пары", e:"Центр пары — суть союза", f:"Угол — общий быт", g:"Угол — общие планы", h:"Угол — деньги пары", i:"Угол — привычки и семья"};
   function parse(s) {
@@ -67,16 +74,26 @@ footer{margin-top:50px;color:var(--muted);font-size:14px}a{color:var(--accent)}
     if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d || y < 1900 || y > 2100) return null;
     return [d, mo, y];
   }
+  const d1 = document.getElementById("d1"), d2 = document.getElementById("d2");
+  const err = document.getElementById("err"), out = document.getElementById("out");
+  function clearResult() {
+    out.innerHTML = "";
+    out.hidden = true;
+  }
+  [d1, d2].forEach((input) => input.addEventListener("input", clearResult));
   document.getElementById("f").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    const p1 = parse(document.getElementById("d1").value), p2 = parse(document.getElementById("d2").value);
-    const err = document.getElementById("err"), out = document.getElementById("out");
-    if (!p1 || !p2) { err.textContent = "Напишите обе даты так: 05.03.1985"; out.hidden = true; return; }
+    const p1 = parse(d1.value), p2 = parse(d2.value);
+    if (!p1 || !p2) { err.textContent = "Напишите обе даты так: 05.03.1985"; clearResult(); return; }
     err.textContent = "";
     const m1 = NeboMatrix.calc(...p1), m2 = NeboMatrix.calc(...p2);
+    const pairArcana = R(m1.e + m2.e);
+    const payload = ["pairweb", source, pairArcana].filter(Boolean).join("_");
+    const pairLink = `https://t.me/nebo22tarobot?start=${payload}`;
+    const shareLink = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/nebo22tarobot?start=paircard_${pairArcana}`)}&text=${encodeURIComponent("Ответим на один вопрос вдвоём?")}`;
     const row = (k) => { const v = R(m1[k] + m2[k]); return `<tr><td class="v">${v}</td><td>${L[k]}<br><span class="n"><a href="arkan-${v}.html">${nm(v)}</a></span></td></tr>`; };
     out.innerHTML = `<table>${["e","a","b","c","d"].map(row).join("")}</table><table>${["f","g","h","i"].map(row).join("")}</table>` +
-      `<div class="cta"><a class="btn" href="https://t.me/nebo22tarobot?start=site_compat">Разбор пары в Telegram</a></div>`;
+      `<div class="cta"><a class="btn" href="${pairLink}">Открыть вопрос для пары в Telegram</a><a class="btn ghost" href="${shareLink}">Отправить вопрос партнёру</a></div>`;
     out.hidden = false;
   });
 })();
