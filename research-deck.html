@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как проверить колоду в раскладе NEBO | NEBO</title>
+<meta name="description" content="Что бот показывает до вопроса, как пересчитать отпечаток SHA-256 и что произошло при перестановке карт в 128 пробных колодах.">
+<link rel="canonical" href="https://xyzizm.github.io/nebo/research-deck.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как проверить колоду в раскладе NEBO | NEBO">
+<meta property="og:description" content="Что бот показывает до вопроса, как пересчитать отпечаток SHA-256 и что произошло при перестановке карт в 128 пробных колодах.">
+<meta property="og:url" content="https://xyzizm.github.io/nebo/research-deck.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Как проверить колоду в раскладе NEBO", "description": "Что бот показывает до вопроса, как пересчитать отпечаток SHA-256 и что произошло при перестановке карт в 128 пробных колодах.", "inLanguage": "ru", "datePublished": "2026-12-04", "author": {"@type": "Organization", "name": "NEBO", "url": "https://xyzizm.github.io/nebo/"}, "mainEntityOfPage": "https://xyzizm.github.io/nebo/research-deck.html"}</script>
+<style>
+:root{--bg:#0b1024;--card:#131a38;--line:#2a3566;--text:#eef2ff;--muted:#aab4d9;--accent:#ffb65c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}.brand{letter-spacing:.4em;font-weight:700;font-size:14px;color:var(--muted)}
+.brand a{color:inherit;text-decoration:none}nav.bc{font-size:14px;color:var(--muted);margin-top:6px}nav.bc a{color:var(--muted)}
+h1{font-size:32px;line-height:1.2;margin:10px 0 8px}h2{font-size:24px;margin:36px 0 10px}.lead{color:var(--muted);margin:0 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:24px}
+.btn{font-size:18px;font-weight:700;padding:12px 18px;border-radius:12px;border:0;background:var(--accent);color:#1b1530;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.grid a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--text);font-size:15px}
+.grid a b{color:var(--accent);margin-right:6px}.grid a.on{border-color:var(--accent)}
+.pn{display:flex;justify-content:space-between;margin-top:28px;font-size:15px}
+form{display:flex;gap:10px;flex-wrap:wrap}input{flex:1 1 200px;font-size:19px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0d1430;color:var(--text)}
+button{font-size:18px;font-weight:700;padding:12px 18px;border-radius:12px;border:0;background:var(--accent);color:#1b1530;cursor:pointer}
+.err{color:#ff9a8a;margin-top:8px;min-height:1em}table{width:100%;border-collapse:collapse;margin-top:8px}
+td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}td.v{width:64px;font-size:22px;font-weight:800;color:var(--accent);text-align:right;padding-right:14px}
+td.n{color:var(--muted);font-size:15px}details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}
+footer{margin-top:50px;color:var(--muted);font-size:14px}a{color:var(--accent)}
+</style>
+<script>/* Telegram Mini App: только внутри Telegram */(function(){if(location.hash.indexOf("tgWebAppData")<0)return;var s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.onload=function(){var tg=window.Telegram&&Telegram.WebApp;if(!tg)return;tg.ready();tg.expand();document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(a){e.preventDefault();tg.openTelegramLink(a.href);}});};document.head.appendChild(s);})();</script>
+</head>
+<body>
+<main>
+<div class="brand"><a href="./">NEBO</a></div>
+
+<nav class="bc" aria-label="Путь к статье"><a href="./">NEBO</a> › Исследования</nav>
+<article>
+<h1>Как проверить колоду в раскладе NEBO</h1>
+<p class="lead">Перед вопросом в раскладе NEBO показывает короткий отпечаток колоды. После ответа можно открыть полный порядок карт и сверить его с этим отпечатком. Мы проверили этот путь на пробных колодах.</p>
+<p><time datetime="2026-12-04">4 декабря 2026</time> · Команда NEBO</p>
+
+<h2>Что видит человек в боте</h2>
+<ol>
+<li>Выберите в меню «Выход в астрал». Бот перемешает 78 карт и покажет первые 16 символов отпечатка, затем предложит написать вопрос.</li>
+<li>После выбора расклада бот берёт нужное число карт с начала колоды. Для «Трёх карт» это первые три.</li>
+<li>Под ответом нажмите «Проверить колоду». Бот покажет полный отпечаток, порядок карт и соль — отдельное случайное значение. Сверьте первые 16 символов полного отпечатка с сообщением до вопроса.</li>
+<li>Откройте кнопку «Проверить в браузере». Страница пересчитает полный SHA-256 для строки «порядок карт|соль» и покажет, совпадает ли отпечаток.</li>
+</ol>
+
+<h2>Что даёт перестановка двух карт</h2>
+<p>Создали 128 пробных колод и пересчитали их отпечатки в Python и JavaScript. В каждом примере хеши совпали. Затем в каждой колоде поменяли местами две первые карты, сохранив соль. Отпечаток изменился во всех 128 случаях.</p>
+<p><a href="verify.html#h=fafd6a20883ff94913e0e9e6c6bd89ce10117a57921e413342b938a6195294fc&amp;d=59%2C42%2C49r%2C74r%2C36%2C29%2C33%2C12r%2C4%2C46%2C76%2C19%2C13%2C60%2C48%2C44%2C25%2C71%2C57%2C54%2C47r%2C63r%2C24%2C23%2C41%2C77%2C17%2C55r%2C56%2C52%2C7%2C22%2C58%2C0%2C32%2C6%2C50%2C51%2C3%2C2%2C53%2C31%2C21%2C72%2C61%2C18%2C75%2C40r%2C39%2C20%2C38r%2C14%2C65%2C69%2C1%2C35%2C64r%2C62%2C5%2C73%2C8%2C43%2C28%2C10%2C16%2C27%2C67%2C45%2C11%2C68%2C66%2C9%2C26%2C30%2C70%2C15%2C34%2C37&amp;s=6033176b646a742d">Открыть пробную колоду с совпадающим хешем</a> · <a href="verify.html#h=fafd6a20883ff94913e0e9e6c6bd89ce10117a57921e413342b938a6195294fc&amp;d=42%2C59%2C49r%2C74r%2C36%2C29%2C33%2C12r%2C4%2C46%2C76%2C19%2C13%2C60%2C48%2C44%2C25%2C71%2C57%2C54%2C47r%2C63r%2C24%2C23%2C41%2C77%2C17%2C55r%2C56%2C52%2C7%2C22%2C58%2C0%2C32%2C6%2C50%2C51%2C3%2C2%2C53%2C31%2C21%2C72%2C61%2C18%2C75%2C40r%2C39%2C20%2C38r%2C14%2C65%2C69%2C1%2C35%2C64r%2C62%2C5%2C73%2C8%2C43%2C28%2C10%2C16%2C27%2C67%2C45%2C11%2C68%2C66%2C9%2C26%2C30%2C70%2C15%2C34%2C37&amp;s=6033176b646a742d">Открыть ту же колоду с переставленными картами</a>.</p>
+<p>В обеих ссылках оставлен один и тот же исходный отпечаток. Так видно, что происходит, когда меняется порядок. В примере используются пробные данные без вопросов или данных пользователей.</p>
+<p>Эта проверка показывает, сохранилась ли уже зафиксированная колода. Распределение карт при перемешивании — отдельный вопрос. Смысл расклада остаётся поводом подумать над своей ситуацией.</p>
+
+<div class="cta"><a class="btn" href="https://t.me/nebo22tarobot?start=study_deck">Попробовать расклад в NEBO</a></div>
+<p>Читайте также <a href="research-matrix.html">как мы сверили расчёты матрицы</a>.</p>
+</article>
+
+<footer>
+NEBO — матрица судьбы и таро в Telegram: <a href="https://t.me/nebo22tarobot?start=site_footer">@nebo22tarobot</a>.<br>
+Матрица судьбы и таро — повод подумать о себе, а не предсказание.
+</footer>
+</main>
+</body>
+</html>
