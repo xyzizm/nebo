@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Исследования NEBO</title>
+    <link>https://xyzizm.github.io/nebo/</link>
+    <description>Методы расчёта и проверки результатов NEBO.</description>
+    <language>ru</language>
+    <atom:link rel="self" type="application/rss+xml" href="https://xyzizm.github.io/nebo/research.xml" />
+    <item>
+      <title>Как NEBO считает матрицу судьбы</title>
+      <link>https://xyzizm.github.io/nebo/research-matrix.html</link>
+      <guid isPermaLink="true">https://xyzizm.github.io/nebo/research-matrix.html</guid>
+      <description>Что показывает бесплатная матрица NEBO, как получаются арканы и кармический хвост и что совпало при проверке 47 847 дат.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <content:encoded>&lt;p&gt;В подготовке текста использован ИИ. Тесты выполнены на коде NEBO.&lt;/p&gt;&lt;p class="lead"&gt;По дате рождения NEBO строит карту из девяти точек. На ней можно увидеть центральный аркан, кармический хвост и темы для размышления. Проверили, совпадает ли расчёт на сайте и в Telegram.&lt;/p&gt;
+&lt;p&gt;&lt;time datetime="2026-12-04"&gt;4 декабря 2026&lt;/time&gt; · Команда NEBO&lt;/p&gt;
+
+&lt;h2&gt;Как выглядит результат&lt;/h2&gt;
+&lt;p&gt;Возьмём вымышленную дату 21.01.1987. В центре матрицы получится аркан 4 — Император. Кармический хвост — 15–8–11. С этой карты можно начать с вопроса о порядке и ответственности. Где мне помогает привычка всё держать под контролем и где она мешает договориться?&lt;/p&gt;
+&lt;p&gt;В боте первая карта открывается бесплатно. На экране видны числа и названия арканов. Текстовый разбор объясняет готовые точки карты. На &lt;a href="https://xyzizm.github.io/nebo/sovmestimost.html"&gt;калькуляторе совместимости&lt;/a&gt; можно ввести две даты и посмотреть центральный аркан пары.&lt;/p&gt;
+
+&lt;h2&gt;Что проверили&lt;/h2&gt;
+&lt;p&gt;Сверили JavaScript-калькулятор сайта и Python-расчёт бота для каждой календарной даты с 1 января 1900 года по 31 декабря 2030 года включительно. Для каждой даты сравнивали девять точек и три числа кармического хвоста. Всего — 47 847 дат, включая високосные.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Все расчёты совпали.&lt;/strong&gt; В этом диапазоне получилось 26 комбинаций хвоста. Таблица показывает три контрольных примера.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Дата&lt;/th&gt;&lt;th scope="col"&gt;Нижняя точка&lt;/th&gt;&lt;th scope="col"&gt;Центр&lt;/th&gt;&lt;th scope="col"&gt;Кармический хвост&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;21.01.1987&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;15–8–11&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;13.11.1992&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;18–9–9&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;29.02.2000&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;18–6–15&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;details&gt;
+&lt;summary&gt;Как проверить первый пример вручную&lt;/summary&gt;
+&lt;p&gt;У каждой суммы больше 22 складываем цифры. Повторяем, если результат всё ещё выше 22. Числа от 1 до 22 сохраняем.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;У даты 21.01.1987 первая точка — 21, месяц — 1, год даёт 1 + 9 + 8 + 7 = 25, затем 2 + 5 = 7.&lt;/li&gt;
+&lt;li&gt;Нижняя точка — 21 + 1 + 7 = 29, затем 2 + 9 = 11.&lt;/li&gt;
+&lt;li&gt;Центральная точка — 21 + 1 + 7 + 11 = 40, затем 4 + 0 = 4.&lt;/li&gt;
+&lt;li&gt;Для хвоста складываем нижнюю точку и центр и получаем 15. Складываем 15 и нижнюю точку и получаем 26, затем 2 + 6 = 8. Третье число — нижняя точка 11.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Ту же формулу использует &lt;a href="https://xyzizm.github.io/nebo/matrix.js"&gt;калькулятор сайта&lt;/a&gt;.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;Сверка проверяет воспроизводимость чисел по правилам NEBO. Толкования арканов можно использовать как вопросы для самонаблюдения.&lt;/p&gt;
+&lt;div class="cta"&gt;&lt;a class="btn" href="https://t.me/nebo22tarobot?start=feed_matrix"&gt;Рассчитать свою матрицу бесплатно&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Читайте также &lt;a href="https://xyzizm.github.io/nebo/research-deck.html"&gt;как проверить колоду в раскладе NEBO&lt;/a&gt;.&lt;/p&gt;</content:encoded>
+    </item>
+    <item>
+      <title>Как проверить колоду в раскладе NEBO</title>
+      <link>https://xyzizm.github.io/nebo/research-deck.html</link>
+      <guid isPermaLink="true">https://xyzizm.github.io/nebo/research-deck.html</guid>
+      <description>Что бот показывает до вопроса, как пересчитать отпечаток SHA-256 и что произошло при перестановке карт в 128 пробных колодах.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <content:encoded>&lt;p&gt;В подготовке текста использован ИИ. Тесты выполнены на коде NEBO.&lt;/p&gt;&lt;p class="lead"&gt;Перед вопросом в раскладе NEBO показывает короткий отпечаток колоды. После ответа можно открыть полный порядок карт и сверить его с этим отпечатком. Мы проверили этот путь на пробных колодах.&lt;/p&gt;
+&lt;p&gt;&lt;time datetime="2026-12-04"&gt;4 декабря 2026&lt;/time&gt; · Команда NEBO&lt;/p&gt;
+
+&lt;h2&gt;Что видит человек в боте&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Выберите в меню «Выход в астрал». Бот перемешает 78 карт и покажет первые 16 символов отпечатка, затем предложит написать вопрос.&lt;/li&gt;
+&lt;li&gt;После выбора расклада бот берёт нужное число карт с начала колоды. Для «Трёх карт» это первые три.&lt;/li&gt;
+&lt;li&gt;Под ответом нажмите «Проверить колоду». Бот покажет полный отпечаток, порядок карт и соль — отдельное случайное значение. Сверьте первые 16 символов полного отпечатка с сообщением до вопроса.&lt;/li&gt;
+&lt;li&gt;Откройте кнопку «Проверить в браузере». Страница пересчитает полный SHA-256 для строки «порядок карт|соль» и покажет, совпадает ли отпечаток.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;Что даёт перестановка двух карт&lt;/h2&gt;
+&lt;p&gt;Создали 128 пробных колод и пересчитали их отпечатки в Python и JavaScript. В каждом примере хеши совпали. Затем в каждой колоде поменяли местами две первые карты, сохранив соль. Отпечаток изменился во всех 128 случаях.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://xyzizm.github.io/nebo/verify.html#h=fafd6a20883ff94913e0e9e6c6bd89ce10117a57921e413342b938a6195294fc&amp;amp;d=59%2C42%2C49r%2C74r%2C36%2C29%2C33%2C12r%2C4%2C46%2C76%2C19%2C13%2C60%2C48%2C44%2C25%2C71%2C57%2C54%2C47r%2C63r%2C24%2C23%2C41%2C77%2C17%2C55r%2C56%2C52%2C7%2C22%2C58%2C0%2C32%2C6%2C50%2C51%2C3%2C2%2C53%2C31%2C21%2C72%2C61%2C18%2C75%2C40r%2C39%2C20%2C38r%2C14%2C65%2C69%2C1%2C35%2C64r%2C62%2C5%2C73%2C8%2C43%2C28%2C10%2C16%2C27%2C67%2C45%2C11%2C68%2C66%2C9%2C26%2C30%2C70%2C15%2C34%2C37&amp;amp;s=6033176b646a742d"&gt;Открыть пробную колоду с совпадающим хешем&lt;/a&gt; · &lt;a href="https://xyzizm.github.io/nebo/verify.html#h=fafd6a20883ff94913e0e9e6c6bd89ce10117a57921e413342b938a6195294fc&amp;amp;d=42%2C59%2C49r%2C74r%2C36%2C29%2C33%2C12r%2C4%2C46%2C76%2C19%2C13%2C60%2C48%2C44%2C25%2C71%2C57%2C54%2C47r%2C63r%2C24%2C23%2C41%2C77%2C17%2C55r%2C56%2C52%2C7%2C22%2C58%2C0%2C32%2C6%2C50%2C51%2C3%2C2%2C53%2C31%2C21%2C72%2C61%2C18%2C75%2C40r%2C39%2C20%2C38r%2C14%2C65%2C69%2C1%2C35%2C64r%2C62%2C5%2C73%2C8%2C43%2C28%2C10%2C16%2C27%2C67%2C45%2C11%2C68%2C66%2C9%2C26%2C30%2C70%2C15%2C34%2C37&amp;amp;s=6033176b646a742d"&gt;Открыть ту же колоду с переставленными картами&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;В обеих ссылках оставлен один и тот же исходный отпечаток. Так видно, что происходит, когда меняется порядок. В примере используются пробные данные без вопросов или данных пользователей.&lt;/p&gt;
+&lt;p&gt;Эта проверка показывает, сохранилась ли уже зафиксированная колода. Распределение карт при перемешивании — отдельный вопрос. Смысл расклада остаётся поводом подумать над своей ситуацией.&lt;/p&gt;
+
+&lt;div class="cta"&gt;&lt;a class="btn" href="https://t.me/nebo22tarobot?start=feed_deck"&gt;Попробовать расклад в NEBO&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Читайте также &lt;a href="https://xyzizm.github.io/nebo/research-matrix.html"&gt;как мы сверили расчёты матрицы&lt;/a&gt;.&lt;/p&gt;</content:encoded>
+    </item>
+  </channel>
+</rss>
