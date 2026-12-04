@@ -12,4 +12,4 @@
    - Bing Webmaster.
 5. Поставить Яндекс Метрику — место для счётчика перед `</body>`.
 
-Метки в ссылках на бот: `site_calc`, `site_compat`, `site_faq`, `site_footer`. Видно в /stats.
+Метки в ссылках на бот: `site_calc`, `site_compat`, `site_faq`, `site_footer`, `site_main` (карточка под калькулятором на главной), `site_arkany` (хаб арканов). Видно в /stats.
