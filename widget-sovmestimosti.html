@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Калькулятор совместимости NEBO</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; }
+    body { margin: 0; background: #0b1024; color: #eef2ff; }
+    main { max-width: 480px; margin: auto; padding: 20px; box-sizing: border-box; }
+    h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.2; }
+    form { display: grid; gap: 10px; }
+    label { display: grid; gap: 4px; }
+    input { width: 100%; min-width: 0; padding: 9px; box-sizing: border-box;
+      color: inherit; background: #151d39; border: 1px solid #586790; border-radius: 7px; font: inherit; }
+    button, .action { width: fit-content; max-width: 100%; padding: 10px 14px; box-sizing: border-box;
+      color: #1b1530; background: #ffb65c; border: 0; border-radius: 7px;
+      font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .result, .status { margin-top: 14px; }
+    .result p { margin: 0 0 10px; }
+    .action { display: inline-block; }
+    footer { margin-top: 14px; color: #b5c0e5; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Совместимость по дате рождения</h1>
+    <form id="compatibility">
+      <label>Первая дата рождения
+        <input id="first-date" type="date" min="1900-01-01" max="2100-12-31" required>
+      </label>
+      <label>Вторая дата рождения
+        <input id="second-date" type="date" min="1900-01-01" max="2100-12-31" required>
+      </label>
+      <button id="calculate" type="submit" disabled>Рассчитать аркан пары</button>
+    </form>
+    <p class="status" id="status" role="status" hidden>Проверьте обе даты.</p>
+    <div class="result" id="result" hidden>
+      <p id="arcana" aria-live="polite"></p>
+      <a class="action" id="pair-question" target="_blank" rel="noopener noreferrer">Открыть вопрос для двоих в NEBO</a>
+    </div>
+    <footer>NEBO · Даты обрабатываются в браузере.</footer>
+  </main>
+  <script src="matrix.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById("compatibility");
+      const first = document.getElementById("first-date");
+      const second = document.getElementById("second-date");
+      const button = document.getElementById("calculate");
+      const result = document.getElementById("result");
+      const status = document.getElementById("status");
+      const arcana = document.getElementById("arcana");
+      const link = document.getElementById("pair-question");
+      const source = new URLSearchParams(location.search).get("site") || "";
+      const placement = /^[a-z0-9_]{1,32}$/.test(source) ? source : "embed";
+
+      function center(input) {
+        const text = input.value;
+        if (text < "1900-01-01" || text > "2100-12-31") return null;
+        const date = new Date(text + "T00:00:00Z");
+        if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== text) return null;
+        return NeboMatrix.calc(date.getUTCDate(), date.getUTCMonth() + 1, date.getUTCFullYear()).e;
+      }
+
+      form.addEventListener("input", () => {
+        status.hidden = true;
+        result.hidden = true;
+        link.removeAttribute("href");
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const left = center(first);
+        const right = center(second);
+        if (left === null || right === null) {
+          status.hidden = false;
+          return;
+        }
+        status.hidden = true;
+        const arc = NeboMatrix.reduce22(left + right);
+        arcana.textContent = `Аркан пары: ${arc} · ${NeboMatrix.ARCANA[arc]}`;
+        link.href = `https://t.me/nebo22tarobot?start=pairwidget_${placement}_${arc}`;
+        result.hidden = false;
+      });
+
+      button.disabled = false;
+    })();
+  </script>
+</body>
+</html>
